@@ -1,0 +1,21 @@
+{
+  "name": "match-mock",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Single Next.js app: fetch a match from SDP, drive its status/periods through the AFL states, serve /match/{matchId} from Redis.",
+  "scripts": {
+    "dev": "next dev -p 4000",
+    "build": "next build",
+    "start": "next start -p 4000",
+    "lint": "next lint",
+    "test:logic": "node lib/logic.test.mjs",
+    "test:txn": "node lib/txn-store.test.mjs",
+    "test": "node lib/logic.test.mjs && node lib/txn-store.test.mjs"
+  },
+  "dependencies": {
+    "ioredis": "^5.4.2",
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
