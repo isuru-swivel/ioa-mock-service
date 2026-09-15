@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Match Mock — AFL feed simulator",
-  description: "Fetch a match from SDP and drive its status/periods through the AFL states.",
+  title: "AFL Match Day Toolkit",
+  description: "Simulate AFL match feeds, test interchange transactions, and edit squad JSON.",
 };
 
 export default function RootLayout({ children }) {

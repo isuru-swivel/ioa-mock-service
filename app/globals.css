@@ -54,6 +54,12 @@ code { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
   font-size: 12px; line-height: 1.45;
 }
 .txn-input:focus { outline: none; border-color: var(--accent); }
+.txn-input.tall { min-height: 60vh; }
+
+.current-bench { font-size: 12px; margin-top: 2px; }
+.nowrap { white-space: nowrap; }
+.swaps { margin: 0 0 12px; padding-left: 18px; color: var(--muted); }
+.swaps b { color: var(--text); }
 
 .fetchbar {
   display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;

@@ -10,7 +10,8 @@
     "lint": "next lint",
     "test:logic": "node lib/logic.test.mjs",
     "test:txn": "node lib/txn-store.test.mjs",
-    "test": "node lib/logic.test.mjs && node lib/txn-store.test.mjs"
+    "test:swap": "node lib/squad-swap.test.mjs",
+    "test": "node lib/logic.test.mjs && node lib/txn-store.test.mjs && node lib/squad-swap.test.mjs"
   },
   "dependencies": {
     "ioredis": "^5.4.2",
