@@ -1,37 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MatchPanel from "./match-panel";
 import TxnPanel from "./txn-panel";
 import SwapPanel from "./swap-panel";
+import { Icon, ToastProvider } from "./ui";
+
+const TABS = [
+  { id: "match", label: "Match feed", icon: "activity" },
+  { id: "txn", label: "Transactions", icon: "list" },
+  { id: "swap", label: "Squad swap", icon: "swap" },
+];
 
 export default function Page() {
   const [tab, setTab] = useState("match");
+  useEffect(() => {
+    let saved = window.location.hash.slice(1);
+    try {
+      if (!TABS.some((t) => t.id === saved)) saved = localStorage.getItem("tab");
+    } catch {}
+    if (TABS.some((t) => t.id === saved)) setTab(saved);
+  }, []);
+
+  const selectTab = (id) => {
+    setTab(id);
+    history.replaceState(null, "", `#${id}`);
+    try { localStorage.setItem("tab", id); } catch {}
+  };
 
   return (
-    <div className="page">
-      <header className="topbar">
-        <div>
-          <h1>AFL Match Day Toolkit</h1>
-          <p className="sub">Match feed simulator, transaction test harness &amp; squad JSON editor</p>
+    <ToastProvider>
+      <header className="app-header">
+        <div className="header-inner">
+          <div className="brand">
+            <span className="brand-mark"><Icon name="activity" size={20} /></span>
+            <div className="brand-text">
+              <h1>AFL Match Day Toolkit</h1>
+              <p>Feed simulator · transaction harness · squad editor</p>
+            </div>
+          </div>
+
+          <nav className="tabs" role="tablist" aria-label="Tools">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={tab === t.id}
+                className={`tab ${tab === t.id ? "active" : ""}`}
+                onClick={() => selectTab(t.id)}
+              >
+                <Icon name={t.icon} size={15} />
+                {t.label}
+              </button>
+            ))}
+          </nav>
         </div>
-        <nav className="tabs">
-          <button className={`tab ${tab === "match" ? "active" : ""}`} onClick={() => setTab("match")}>Match</button>
-          <button className={`tab ${tab === "txn" ? "active" : ""}`} onClick={() => setTab("txn")}>Transactions</button>
-          <button className={`tab ${tab === "swap" ? "active" : ""}`} onClick={() => setTab("swap")}>Squad Swap</button>
-        </nav>
       </header>
 
-      {/* Both stay mounted so each tab keeps its own state when you switch. */}
-      <div style={{ display: tab === "match" ? "block" : "none" }}>
-        <MatchPanel />
-      </div>
-      <div style={{ display: tab === "txn" ? "block" : "none" }}>
-        <TxnPanel />
-      </div>
-      <div style={{ display: tab === "swap" ? "block" : "none" }}>
-        <SwapPanel />
-      </div>
-    </div>
+      {/* All panels stay mounted so each tab keeps its own state when you switch. */}
+      <main className="main">
+        <div hidden={tab !== "match"}><MatchPanel /></div>
+        <div hidden={tab !== "txn"}><TxnPanel /></div>
+        <div hidden={tab !== "swap"}><SwapPanel /></div>
+      </main>
+    </ToastProvider>
   );
 }
