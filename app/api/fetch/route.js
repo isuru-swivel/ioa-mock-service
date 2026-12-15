@@ -8,7 +8,7 @@ const SDP_API_URL = process.env.SDP_API_URL || "https://api.afl.championdata.io/
 
 // Fetch the real match from SDP and seed a session.
 export async function POST(req) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, token } = await req.json().catch(() => ({}));
   if (!matchId) return NextResponse.json({ error: "matchId is required" }, { status: 400 });
   if (!token) return NextResponse.json({ error: "Auth token is required" }, { status: 400 });

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 // Current state (for the panel).
 export async function GET(_req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId } = await ctx.params;
   const raw = await redis.get(matchKey(matchId));
   if (!raw) return NextResponse.json({ loaded: false, matchId });
@@ -22,7 +22,7 @@ export async function GET(_req, ctx) {
 
 // Clear a match.
 export async function DELETE(_req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId } = await ctx.params;
   await redis.del(matchKey(matchId));
   return NextResponse.json({ ok: true });

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic"; // never cache — the clock ticks per r
 
 // The endpoint the app-under-test polls.
 export async function GET(_req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId } = await ctx.params;
   const raw = await redis.get(matchKey(matchId));
   if (!raw) return NextResponse.json({ error: "No match loaded", matchId }, { status: 404 });
