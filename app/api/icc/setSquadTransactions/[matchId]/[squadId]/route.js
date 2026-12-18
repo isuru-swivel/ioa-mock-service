@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // API returns no body and the app ignores it on success — we return the merged
 // set so direct testing is inspectable.
 export async function POST(req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, squadId } = await ctx.params;
 
   let incoming;

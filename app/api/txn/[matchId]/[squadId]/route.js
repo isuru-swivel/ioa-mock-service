@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 // Control-plane view of what the app has stored (or you've seeded).
 export async function GET(_req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, squadId } = await ctx.params;
   const raw = await redis.get(txnKey(matchId, squadId));
   const transactions = raw ? JSON.parse(raw) : [];
@@ -15,7 +15,7 @@ export async function GET(_req, ctx) {
 // Seed a scenario — REPLACES the stored set with exactly what's posted (unlike
 // the app-facing route, which upserts). Use this to set up a known state.
 export async function POST(req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, squadId } = await ctx.params;
 
   let body;
@@ -34,7 +34,7 @@ export async function POST(req, ctx) {
 
 // Clear the stored set.
 export async function DELETE(_req, ctx) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, squadId } = await ctx.params;
   await redis.del(txnKey(matchId, squadId));
   return NextResponse.json({ ok: true });

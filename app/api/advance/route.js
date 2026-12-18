@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 // Advance to a state (Confirm / Q1 / QT / ...).
 export async function POST(req) {
-  if (!redisReady()) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
+  if (!(await redisReady())) return NextResponse.json({ error: "Redis not connected" }, { status: 503 });
   const { matchId, state } = await req.json().catch(() => ({}));
   if (!STATE_DEFS[state]) return NextResponse.json({ error: `Unknown state: ${state}` }, { status: 400 });
 
